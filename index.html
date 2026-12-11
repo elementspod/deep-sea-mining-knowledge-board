@@ -126,7 +126,7 @@
 
 <footer class="footnote">
   <div class="datanote">
-    <span>Working draft on unverified seed data. Every row needs checking against its source before it is cited.</span>
+    <span id="verify-status">Working draft. Check each row against its source before citing it.</span>
     <span class="src" id="data-status">Loading data\u2026</span>
     <details id="data-warnings" hidden><summary id="data-warnings-summary"></summary><ul id="data-warnings-list"></ul></details>
   </div>
@@ -145,7 +145,7 @@
   close.addEventListener("click", function () { set(false); });
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<script src="assets/vendor/cytoscape.min.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/data-loader.js"></script>
 <script src="assets/boot.js"></script>
