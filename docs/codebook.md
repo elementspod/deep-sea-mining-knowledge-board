@@ -36,8 +36,9 @@ named in the footer, not silently dropped.
 | `status` | yes | `active`, `dissolved`, `in force`, `draft`, `unverified` |
 | `source_url` | yes | Required on every submission. |
 | `confidence` | yes | `confirmed`, `reported`, `inferred` |
-| `last_verified` | yes | `YYYY-MM-DD`, the date a human last checked it. |
-| `contributed_by` | yes | Name or handle. |
+| `last_verified` | yes | `YYYY-MM-DD`, the date the row was last checked against its source. |
+| `contributed_by` | yes | Name or handle of whoever added the row. |
+| `verified_by` | yes, from December 2026 | Who made the check dated in `last_verified`: `april`, `eric` or `claude`. See Who checks. Blank on rows last checked before the column existed. |
 | `access`, `licence`, `cadence` | sources only | How open a `source` row is, under what licence, and how often it updates. Blank on every other type. |
 | `image` | no | A flag or logo URL. Kept for other tools; the page does not currently draw it. |
 
@@ -51,7 +52,7 @@ named in the footer, not silently dropped.
 | `start_date`, `end_date` | no | `YYYY-MM-DD`. Blank end date means ongoing. |
 | `status` | yes | `active`, `pending`, `extended`, `suspended`, `ended`, `lapsed`, `disputed` |
 | `stake` | no | For ownership: `100%`, `51%`. |
-| `source_url`, `confidence`, `last_verified`, `contributed_by` | yes | As above. |
+| `source_url`, `confidence`, `last_verified`, `contributed_by`, `verified_by` | yes | As above. |
 | `source_id` | no | Which `source` node the claim came from. See The source layer. |
 
 One row per relationship instance, not per pair. UK Seabed Resources holds two
@@ -260,6 +261,27 @@ are not parties to any permitting regime.
 
 `inferred` rows are allowed but must say in the description what they were
 inferred from.
+
+---
+
+## Who checks
+
+`last_verified` and `verified_by` belong together: the date a row was last
+checked against its source, and who checked it.
+
+| `verified_by` | Meaning |
+|---|---|
+| `april`, `eric` | A person opened the source and confirmed the row. |
+| `claude` | An automated check by Claude (an AI assistant) opened the source and confirmed the row. |
+
+Routine re-checks are automated. Each month a person opens the sources for a
+sample of the automatically checked rows (ten rows, or one in ten, whichever is
+larger) and puts their own handle on the rows they checked. If the sample finds
+more than one wrong row, automated changes stop until the check has been widened.
+
+An automated check never decides a contested, legal or political fact. State
+positions, what a legal instrument authorises, `inferred` and `disputed` rows,
+and anything naming a person are decided by the editor.
 
 ---
 
