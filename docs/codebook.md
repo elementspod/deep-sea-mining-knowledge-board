@@ -101,6 +101,7 @@ types within it.
 |---|---|
 | `authorised-under` | body/regulator/instrument → instrument |
 | `enacted` | state → instrument |
+| `notified-isa` | state → `isa`. The state sent the ISA a note verbale about its national laws, regulations or measures on activities in the Area (requested in ISBA/17/C/20). Use it whether or not the note came with law texts; record the note's date in `start_date` and link the note itself in `source_url`. A law the state enacted gets its own `instrument` row and an `enacted` link as well. |
 
 **Ownership and capital**
 | Type | Direction |
