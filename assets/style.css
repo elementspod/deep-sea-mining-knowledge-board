@@ -612,3 +612,15 @@ select {
 .page th { color: var(--ink-soft); font-weight: 600; }
 .page td.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .page .muted { color: var(--ink-soft); font-size: 13px; }
+
+/* ---- How to read this map (masthead) ---- */
+.howto { margin: 10px 0 8px; max-width: 980px; font-size: 13.5px; color: var(--ink-soft); }
+.howto summary { cursor: pointer; color: var(--focus); font-weight: 600; }
+.howto ol { margin: 6px 0 0; padding-left: 20px; columns: 2 340px; column-gap: 28px; }
+.howto li { margin: 0 0 5px; break-inside: avoid; }
+.howto strong { color: var(--ink); font-weight: 600; }
+.howto-mobile { display: none; margin: 4px 0 0; }
+@media (max-width: 860px) {
+  .masthead p.howto-mobile, .masthead p.pagelinks { display: block; }
+  .howto ol { columns: 1; }
+}
