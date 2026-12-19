@@ -173,6 +173,11 @@ const cy = cytoscape({
       "width": "mapData(deg, 0, 12, 10, 32)",
       "height": "mapData(deg, 0, 12, 10, 32)"
     }},
+    // Labels on demand: the best-connected entities (4+ relationships) are
+    // always labelled; the rest appear once you zoom in far enough to read
+    // them, or when they are selected or highlighted.
+    { selector: "node[deg < 4]", style: { "min-zoomed-font-size": 9 } },
+    { selector: "node[deg >= 4]", style: { "font-size": 18, "font-weight": 600, "text-max-width": 200 } },
     { selector: "edge", style: {
       "width": 1.2,
       "line-color": function (e) { return famColour(e.data("fam")); },
@@ -219,7 +224,8 @@ const cy = cytoscape({
     { selector: "edge.lit", style: { "opacity": 1, "width": 2.4, "z-index": 15,
       "target-arrow-shape": "triangle", "arrow-scale": 0.75 } },
     { selector: "node.lit", style: { "opacity": 1, "text-opacity": 1, "z-index": 20 } },
-    { selector: "node.sel", style: { "z-index": 30, "text-opacity": 1 } }
+    { selector: "node.sel", style: { "z-index": 30, "text-opacity": 1 } },
+    { selector: "node.lit, node.sel", style: { "min-zoomed-font-size": 0 } }
   ])
 });
 cy.nodes().forEach(function (n) { n.data("deg", n.connectedEdges().length); });
@@ -858,7 +864,11 @@ document.getElementById("reset-all").addEventListener("click", function () {
 
 
 // Restore before first paint; otherwise start from the default emphasis.
-if (restoreSession()) { runLayout(); } else { applyEmphasis(); }
+// First visit opens on one story (the three permitting tracks) rather than
+// everything at once. "Everything" is still in the Emphasis list.
+const DEFAULT_EMPHASIS = "Three permitting tracks";
+if (restoreSession()) { runLayout(); }
+else { if (EMPHASIS[DEFAULT_EMPHASIS]) emphasisSel.value = DEFAULT_EMPHASIS; applyEmphasis(); }
 
 ["emphasis", "layout", "roleorder", "sort", "confidence", "depth"].forEach(function (id) {
   const el = document.getElementById(id);
@@ -867,6 +877,42 @@ if (restoreSession()) { runLayout(); } else { applyEmphasis(); }
 document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function (i) {
   i.addEventListener("change", writeStore);
 });
+
+// ---------------------------------------------------------------------------
+// On-canvas legend. Lists only the relationship families currently drawn:
+// colour = family, line pattern = type within it, faint = less certain.
+// ---------------------------------------------------------------------------
+(function graphLegend() {
+  const box = document.getElementById("graph-legend");
+  if (!box) return;
+  let timer = null, open = window.matchMedia && !window.matchMedia("(max-width: 860px)").matches;
+  function draw() {
+    timer = null;
+    const shown = {};
+    cy.edges(":visible").forEach(function (e) {
+      const m = EDGE_META[e.data("type")];
+      if (m) (shown[m.family] = shown[m.family] || {})[e.data("type")] = 1;
+    });
+    const rows = FAMILIES.filter(function (f) { return shown[f[0]]; }).map(function (f) {
+      const col = famColour(f[0]);
+      const types = f[2].filter(function (t) { return shown[f[0]][t[0]]; }).map(function (t) {
+        return '<li><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="' + col +
+          '" stroke-width="2"' + (SVG_DASH[t[2]] ? ' stroke-dasharray="' + SVG_DASH[t[2]] + '"' : "") + "/></svg>" +
+          t[1] + "</li>";
+      }).join("");
+      return '<details class="gl-fam"><summary><span class="gl-sw" style="background:' + col + '"></span>' + f[1] +
+        '</summary><ul>' + types + "</ul></details>";
+    }).join("");
+    if (!rows) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<details class="gl-top"' + (open ? " open" : "") + '><summary>What the lines mean</summary>' + rows +
+      '<p class="gl-note">Colour = kind of relationship. Open one to see its line patterns. ' +
+      "Fainter lines are less certain (reported or inferred).</p></details>";
+    box.querySelector(".gl-top").addEventListener("toggle", function (ev) { open = ev.target.open; });
+  }
+  cy.on("style", "edge", function () { if (!timer) timer = setTimeout(draw, 60); });
+  draw();
+})();
 
 // ---------------------------------------------------------------------------
 // Data status. Says where the data came from and lists anything that was wrong
