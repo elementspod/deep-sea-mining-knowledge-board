@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent changes · Deep-Sea Mining Knowledge Board</title>
+<meta name="description" content="Every change made to the Deep-Sea Mining Knowledge Board, newest first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="page">
+<p class="back"><a href="./">← Back to the map</a> &middot; <a href="about.html">How this works</a></p>
+<h1>Recent changes</h1>
+<p>Every change to the board is recorded, newest first. Open an entry to see it
+on the map with its current source. Routine re-checks, where a row was compared
+with its source and nothing needed changing, are counted rather than listed.</p>
+<p id="summary" class="muted">Loading…</p>
+<table>
+  <thead><tr><th>Date</th><th>Entry</th><th>What changed</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/data-loader.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.DSM_CONFIG || {};
+  var parse = window.DSMData.parseCSV;
+
+  function get(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(url + " returned " + r.status);
+      return r.text();
+    });
+  }
+  // Live sheet first, then the copy in data/, as the map does.
+  function load(live, local) {
+    return (live ? get(live).catch(function () { return get(local); }) : get(local)).then(parse);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+  // The sheet's change column has a long heading; find it by its first word.
+  function changeOf(r) {
+    if (r.change !== undefined) return r.change;
+    var k = Object.keys(r).filter(function (h) { return /^detail/i.test(h); })[0];
+    return k ? r[k] : "";
+  }
+
+  var urls = cfg.sheetUrls || {}, localData = cfg.localData || {};
+  Promise.all([
+    load(cfg.changeLogUrl, cfg.localChangeLog || "data/changelog.csv"),
+    load(urls.elements, localData.elements || "data/elements.csv").catch(function () { return []; })
+  ]).then(function (res) {
+    var log = res[0], labels = {};
+    res[1].forEach(function (e) { labels[e.id] = e.label; });
+
+    function entry(key) {
+      var parts = String(key).split("|");
+      if (parts.length === 1) {
+        return labels[key]
+          ? '<a href="./#id=' + encodeURIComponent(key) + '">' + esc(labels[key]) + "</a>"
+          : esc(key);
+      }
+      var a = parts[0], b = parts[1];
+      var la = labels[a] ? '<a href="./#id=' + encodeURIComponent(a) + '">' + esc(labels[a]) + "</a>" : esc(a);
+      var lb = labels[b] ? '<a href="./#id=' + encodeURIComponent(b) + '">' + esc(labels[b]) + "</a>" : esc(b);
+      return la + " → " + lb + (parts[2] ? ' <span class="muted">(' + esc(parts[2].replace(/-/g, " ")) + ")</span>" : "");
+    }
+
+    var rechecked = 0, shown = [];
+    log.forEach(function (r) {
+      var ch = changeOf(r);
+      if (/^re-verified only$/i.test(ch.trim())) { rechecked++; return; }
+      shown.push(r);
+    });
+    shown.reverse();
+    document.getElementById("rows").innerHTML = shown.map(function (r) {
+      return "<tr><td class=\"when\">" + esc(r.logged_at) + "</td><td>" + entry(r.row_key) +
+        "</td><td>" + esc(changeOf(r)) + "</td></tr>";
+    }).join("");
+    document.getElementById("summary").textContent =
+      shown.length + " changes listed. " + rechecked + " further rows were re-checked against their source and needed no change.";
+  }).catch(function (err) {
+    document.getElementById("summary").textContent = "The list of changes could not be loaded (" + err.message + ").";
+  });
+})();
+</script>
+</body>
+</html>

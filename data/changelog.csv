@@ -1,0 +1,183 @@
+logged_at,tab,row_key,change
+2026-12-14,Connections,st-nauru|nori|sponsors,re-verified only
+2026-12-14,Connections,st-tonga|toml|sponsors,re-verified only
+2026-12-14,Connections,st-kiribati|marawa|sponsors,re-verified only
+2026-12-14,Connections,st-belgium|gsr|sponsors,re-verified only
+2026-12-14,Connections,st-uk|uksrl|sponsors,re-verified only
+2026-12-14,Connections,st-singapore|oms|sponsors,re-verified only
+2026-12-14,Connections,st-cook-islands|ciic|sponsors,re-verified only
+2026-12-14,Connections,st-china|minmetals|sponsors,re-verified only
+2026-12-14,Connections,st-china|comra|sponsors,re-verified only
+2026-12-14,Connections,st-china|beijing-pioneer|sponsors,confidence: reported → confirmed
+2026-12-14,Connections,st-japan|dord|sponsors,re-verified only
+2026-12-14,Connections,st-japan|jogmec|sponsors,re-verified only
+2026-12-14,Connections,st-germany|bgr|sponsors,re-verified only
+2026-12-14,Connections,st-france|ifremer|sponsors,re-verified only
+2026-12-14,Connections,st-jamaica|bmj|sponsors,confidence: reported → confirmed
+2026-12-14,Connections,st-brazil|cprm|sponsors,end_date: (blank) → 2022-06-27; status: active → ended
+2026-12-14,Connections,st-russia|yuzhmor|sponsors,re-verified only
+2026-12-14,Connections,nori|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,toml|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,marawa|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,gsr|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,uksrl|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,oms|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,ciic|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,minmetals|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,comra|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,dord|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,ifremer|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,bgr|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,yuzhmor|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,iom|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,govt-korea|ccz|holds-exploration-contract,re-verified only
+2026-12-14,Connections,bmj|ccz|holds-exploration-contract,start_date: 2021-04-01 → 2021-04-04; confidence: reported → confirmed
+2026-12-14,Connections,govt-india|indian-ocean-basin|holds-exploration-contract,re-verified only
+2026-12-14,Connections,govt-poland|mar|holds-exploration-contract,re-verified only
+2026-12-14,Connections,govt-russia|mar|holds-exploration-contract,re-verified only
+2026-12-14,Connections,ifremer|mar|holds-exploration-contract,re-verified only
+2026-12-14,Connections,bgr|cir|holds-exploration-contract,re-verified only
+2026-12-14,Connections,govt-india|cir|holds-exploration-contract,re-verified only
+2026-12-14,Connections,govt-korea|cir|holds-exploration-contract,re-verified only
+2026-12-14,Connections,comra|swir|holds-exploration-contract,end_date: 2026-11-17 → 2031-11-17; status: active → extended; source_url rewritten
+2026-12-14,Connections,govt-korea|wpacific|holds-exploration-contract,re-verified only
+2026-12-14,Connections,jogmec|wpacific|holds-exploration-contract,re-verified only
+2026-12-14,Connections,comra|wpacific|holds-exploration-contract,re-verified only
+2026-12-14,Connections,minprirody|wpacific|holds-exploration-contract,re-verified only
+2026-12-14,Connections,cprm|rio-grande|holds-exploration-contract,label rewritten
+2026-12-14,Connections,nori|tmc|subsidiary-of,source_id: src-company-materials → src-sec-edgar
+2026-12-14,Connections,toml|tmc|subsidiary-of,source_id: src-company-materials → src-sec-edgar
+2026-12-14,Connections,tmc|nasdaq|listed-on,start_date: 2021-09-09 → 2021-09-10; source_url rewritten; source_id: src-company-materials → src-sec-edgar
+2026-12-14,Connections,deme|euronext-brussels|listed-on,source_url rewritten; confidence: reported → confirmed; source_id: src-company-materials → src-exchange-disclosures
+2026-12-14,Connections,tmc|st-canada|incorporated-in,label rewritten; source_url rewritten; source_id: src-company-materials → src-sec-edgar
+2026-12-14,Connections,isa|nori|issues-contract-to,confidence: confirmed → inferred
+2026-12-14,Connections,isa|toml|issues-contract-to,re-verified only
+2026-12-14,Connections,isa|gsr|issues-contract-to,re-verified only
+2026-12-14,Connections,isa-council|isa|organ-of,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,isa-assembly|isa|organ-of,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,isa-ltc|isa-council|organ-of,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,jpi-oceans|miningimpact|funds,source_url rewritten
+2026-12-14,Connections,miningimpact|ccz|studies,source_url rewritten
+2026-12-14,Connections,st-france|isa|member-of,label rewritten; source_url rewritten; confidence: reported → confirmed; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,st-germany|isa|member-of,label rewritten; source_url rewritten; confidence: reported → confirmed; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,st-nauru|isa|member-of,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,st-china|isa|member-of,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,isa|unclos|authorised-under,source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,mining-code|isa|authorised-under,status: draft → pending; source_url rewritten; source_id: src-isa-contractors → src-isa-documents
+2026-12-14,Connections,noaa|dshmra|authorised-under,start_date: 1980-01-01 → 1980-06-28; source_url rewritten; source_id: src-crs → src-noaa-register
+2026-12-14,Connections,st-usa|dshmra|enacted,label rewritten; start_date: 1980-01-01 → 1980-06-28; source_url rewritten; source_id: src-crs → src-noaa-register
+2026-12-14,Connections,st-usa|eo-14285|enacted,source_url rewritten; source_id: src-trade-press → src-noaa-register
+2026-12-14,Connections,tmc-usa|tmc|subsidiary-of,source_url rewritten; source_id: src-crs → src-sec-edgar
+2026-12-14,Connections,tmc-usa|noaa|applied-for,label rewritten; start_date: 2026-03-09 → 2026-02-06; confidence: reported → confirmed; source_id: src-trade-press → src-noaa-register
+2026-12-14,Connections,amds|noaa|applied-for,label rewritten; source_url rewritten; source_id: src-crs → src-noaa-register
+2026-12-14,Connections,tmc-usa|ccz|applied-for,label rewritten; source_url rewritten; confidence: reported → confirmed; source_id: src-crs → src-noaa-register
+2026-12-14,Connections,amds|penrhyn-basin|applied-for,source_url rewritten; source_id: src-crs → src-noaa-register
+2026-12-14,Connections,sbma|moana|issues-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,sbma|cic-ltd|issues-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,sbma|ciic-seabed|issues-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,moana|ck-eez|holds-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,cic-ltd|ck-eez|holds-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,ciic-seabed|ck-eez|holds-national-licence,start_date: 2022-02-01 → 2022-02-23; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Connections,odyssey|aomc|joint-venture-with,label rewritten; start_date: 2026-01-01 → 2026-04-08; end_date: (blank) → 2026-12-09; status: pending → ended; source_url rewritten; confidence: reported → confirmed; source_id: src-trade-press → src-company-materials
+2026-12-14,Connections,odyssey|nasdaq|listed-on,label rewritten; source_url rewritten; confidence: reported → confirmed; source_id: src-trade-press → src-company-materials
+2026-12-14,Connections,green-minerals|oslo-bors|listed-on,label rewritten; start_date: (blank) → 2021-03-23; source_url rewritten; confidence: reported → confirmed; source_id: src-trade-press → src-exchange-disclosures
+2026-12-14,Connections,ttr|south-taranaki|applied-for,label rewritten; end_date: (blank) → 2026-02-19; status: pending → ended; source_url rewritten
+2026-12-14,Connections,st-usa|st-cook-islands|mou-with,label rewritten; source_url rewritten; confidence: reported → confirmed; source_id: src-trade-press → src-national-registers
+2026-12-14,Connections,st-france|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-germany|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-uk|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-switzerland|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-new-zealand|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-canada|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Connections,st-brazil|isa|supports-moratorium,label rewritten; source_url rewritten
+2026-12-14,Elements,isa,source_url rewritten
+2026-12-14,Elements,isa-council,source_url rewritten
+2026-12-14,Elements,isa-assembly,source_url rewritten
+2026-12-14,Elements,isa-ltc,source_url rewritten
+2026-12-14,Elements,nori,re-verified only
+2026-12-14,Elements,toml,re-verified only
+2026-12-14,Elements,marawa,re-verified only
+2026-12-14,Elements,gsr,re-verified only
+2026-12-14,Elements,lockheed,subtype: former parent → licence holder; description rewritten; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Elements,loke,description rewritten
+2026-12-14,Elements,oms,re-verified only
+2026-12-14,Elements,ciic,re-verified only
+2026-12-14,Elements,minmetals,re-verified only
+2026-12-14,Elements,comra,re-verified only
+2026-12-14,Elements,beijing-pioneer,description rewritten; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Elements,dord,re-verified only
+2026-12-14,Elements,jogmec,re-verified only
+2026-12-14,Elements,yuzhmor,re-verified only
+2026-12-14,Elements,iom,re-verified only
+2026-12-14,Elements,bmj,description rewritten; confidence: reported → confirmed
+2026-12-14,Elements,cprm,subtype: contractor → former contractor; description rewritten
+2026-12-14,Elements,bgr,source_url rewritten
+2026-12-14,Elements,ifremer,source_url rewritten
+2026-12-14,Elements,govt-india,re-verified only
+2026-12-14,Elements,govt-korea,re-verified only
+2026-12-14,Elements,govt-poland,description rewritten
+2026-12-14,Elements,govt-russia,re-verified only
+2026-12-14,Elements,minprirody,re-verified only
+2026-12-14,Elements,st-nauru,source_url rewritten
+2026-12-14,Elements,st-tonga,source_url rewritten
+2026-12-14,Elements,st-kiribati,source_url rewritten
+2026-12-14,Elements,st-belgium,source_url rewritten
+2026-12-14,Elements,st-uk,source_url rewritten
+2026-12-14,Elements,st-singapore,source_url rewritten
+2026-12-14,Elements,st-cook-islands,source_url rewritten
+2026-12-14,Elements,st-china,source_url rewritten
+2026-12-14,Elements,st-japan,source_url rewritten
+2026-12-14,Elements,st-germany,description rewritten; source_url rewritten
+2026-12-14,Elements,st-france,description rewritten; source_url rewritten
+2026-12-14,Elements,st-jamaica,source_url rewritten
+2026-12-14,Elements,st-brazil,subtype: sponsoring state → former sponsoring state; description rewritten; source_url rewritten
+2026-12-14,Elements,st-norway,confidence: confirmed → reported
+2026-12-14,Elements,ccz,source_url rewritten
+2026-12-14,Elements,mar,source_url rewritten
+2026-12-14,Elements,cir,source_url rewritten
+2026-12-14,Elements,swir,source_url rewritten
+2026-12-14,Elements,indian-ocean-basin,source_url rewritten
+2026-12-14,Elements,wpacific,description rewritten; source_url rewritten
+2026-12-14,Elements,rio-grande,description rewritten; source_url rewritten
+2026-12-14,Elements,ck-eez,source_url rewritten; confidence: reported → confirmed
+2026-12-14,Elements,miningimpact,source_url rewritten
+2026-12-14,Elements,jamstec,description rewritten; source_url rewritten; confidence: confirmed → reported
+2026-12-14,Elements,st-canada,source_url rewritten
+2026-12-14,Elements,st-usa,source_url rewritten
+2026-12-14,Elements,euronext-brussels,source_url rewritten
+2026-12-14,Elements,st-russia,source_url rewritten
+2026-12-14,Elements,noaa,source_url rewritten
+2026-12-14,Elements,mining-code,description rewritten; source_url rewritten
+2026-12-14,Elements,dshmra,source_url rewritten
+2026-12-14,Elements,eo-14285,description rewritten; source_url rewritten
+2026-12-14,Elements,noaa-rule-2026,description rewritten; source_url rewritten
+2026-12-14,Elements,bbnj,description rewritten; source_url rewritten
+2026-12-14,Elements,tmc-usa,description rewritten; source_url rewritten
+2026-12-14,Elements,amds,description rewritten; source_url rewritten
+2026-12-14,Elements,moana,description rewritten; source_url rewritten
+2026-12-14,Elements,cic-ltd,description rewritten; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Elements,ciic-seabed,description rewritten; source_url rewritten; confidence: reported → confirmed
+2026-12-14,Elements,dsm-corp,description rewritten; source_url rewritten
+2026-12-14,Elements,green-minerals,description rewritten; source_url rewritten
+2026-12-14,Elements,ttr,description rewritten; source_url rewritten
+2026-12-14,Elements,japan-eez,description rewritten; source_url rewritten
+2026-12-14,Elements,oslo-bors,description rewritten; source_url rewritten; confidence: confirmed → reported
+2026-12-14,Elements,src-isa-contractors,source_url rewritten
+2026-12-14,Elements,src-isa-documents,source_url rewritten
+2026-12-14,Elements,src-dscc-tracker,source_url rewritten
+2026-12-14,Elements,st-bulgaria,new row
+2026-12-14,Elements,st-cuba,new row
+2026-12-14,Elements,st-czechia,new row
+2026-12-14,Elements,st-slovakia,new row
+2026-12-14,Connections,st-bulgaria|iom|sponsors,new row
+2026-12-14,Connections,st-cuba|iom|sponsors,new row
+2026-12-14,Connections,st-czechia|iom|sponsors,new row
+2026-12-14,Connections,govt-poland|iom|sponsors,new row
+2026-12-14,Connections,st-russia|iom|sponsors,new row
+2026-12-14,Connections,st-slovakia|iom|sponsors,new row
+2026-12-14,Connections,noaa|lockheed|issues-national-licence,new row
+2026-12-14,Elements + Connections,10 sponsoring-state laws and their enacted links,new rows
+2026-12-14,Connections,st-norway|isa|supports-moratorium,label rewritten
+2026-12-14,Connections,loke|nor-shelf|former-licence,label rewritten; end_date 2025-12-01 → 2025-04-03; source_url rewritten
+2026-12-14,Connections,impossible-metals|isa|advocates-to,label rewritten; source_url added; confidence reported → confirmed
+2026-12-14,Elements,aomc,description rewritten; status pending → active; confidence reported → confirmed

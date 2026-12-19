@@ -30,6 +30,25 @@ window.DSM_CONFIG = {
     anchors:     "data/anchors.csv"
   },
 
+  /* THE SUGGESTION FORM
+     Every entity and relationship has a "Suggest a correction" link that opens
+     this Google Form with the "Correct something on the map" choice ticked and
+     the entry's name filled in. The entry.NNN numbers are the form's own field
+     ids; they only change if those two questions are deleted and re-created. */
+  suggestForm: {
+    url:         "https://docs.google.com/forms/d/e/1FAIpQLScTSlJYBKpA5re8ZnucSmJ4zM-qgsp_Uy0GoWWuypENRHQVTQ/viewform",
+    choiceField: "entry.1404556783",
+    choiceValue: "Correct something on the map",
+    whichField:  "entry.423135024"
+  },
+
+  /* THE PUBLIC LIST OF CHANGES (changes.html)
+     Leave blank to show the copy in data/changelog.csv. To show the live
+     "Change Log" tab instead, publish that tab as CSV (as above) and paste the
+     link here. */
+  changeLogUrl: "",
+  localChangeLog: "data/changelog.csv",
+
   /* Each visitor's dragged positions and control settings are kept in their own
      browser under this name. Change the number (v1 -> v2) to reset everyone's
      saved layouts, for example after a big restructure of the data. */
