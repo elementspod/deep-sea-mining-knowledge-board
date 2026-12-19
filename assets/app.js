@@ -165,9 +165,13 @@ const cy = cytoscape({
       "color": function () { return css().getPropertyValue("--ink").trim(); },
       "text-valign": "bottom", "text-margin-y": 3,
       "text-max-width": 120, "text-wrap": "ellipsis",
-      "width": "mapData(deg, 0, 12, 10, 32)",
-      "height": "mapData(deg, 0, 12, 10, 32)",
       "border-width": 0
+    }},
+    // Size by number of connections. Scoped to node[deg] so header and blob
+    // nodes, which have no deg, don't trigger hundreds of console warnings.
+    { selector: "node[deg]", style: {
+      "width": "mapData(deg, 0, 12, 10, 32)",
+      "height": "mapData(deg, 0, 12, 10, 32)"
     }},
     { selector: "edge", style: {
       "width": 1.2,
@@ -886,6 +890,39 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
     " \u00b7 " + DATA.elements.length + " entities \u00b7 " + DATA.connections.length + " relationships" +
     (when ? " \u00b7 loaded " + when : "");
 
+  // Verification progress, worked out from the rows themselves so the footer
+  // never claims more (or less) than the data shows. Stale = last checked more
+  // than six months ago (codebook, editorial rule 4).
+  (function reportVerification() {
+    const el = document.getElementById("verify-status");
+    if (!el) return;
+    const cutoff = new Date();
+    cutoff.setMonth(cutoff.getMonth() - 6);
+    const cut = cutoff.toISOString().slice(0, 10);
+    let oldest = "", stale = 0;
+    function count(rows) {
+      let n = 0;
+      rows.forEach(function (r) {
+        const d = String(r.last_verified || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+        n++;
+        if (!oldest || d < oldest) oldest = d;
+        if (d < cut) stale++;
+      });
+      return n;
+    }
+    const ve = count(DATA.elements), vc = count(DATA.connections);
+    const fmt = function (d) {
+      return new Date(d + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+    };
+    el.textContent =
+      "Checked against a source: " + ve + " of " + DATA.elements.length + " entities, " +
+      vc + " of " + DATA.connections.length + " relationships" +
+      (oldest ? " \u00b7 oldest check " + fmt(oldest) : "") +
+      (stale ? " \u00b7 " + stale + " older than six months" : "") +
+      ". Working draft: open the source link before citing a row.";
+  })();
+
   const box = document.getElementById("data-warnings");
   if (warnings.length) {
     document.getElementById("data-warnings-summary").innerHTML =
@@ -951,7 +988,7 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
       "st-new-zealand": "nz", "st-french-polynesia": "pf", "govt-india": "in",
       "govt-korea": "kr", "govt-poland": "pl", "govt-russia": "ru", "minprirody": "ru"
     };
-    cy.style().selector("node[image]").style({
+    cy.style().selector("node[image][deg]").style({
       "background-image": "data(image)",
       "background-fit": "cover",
       "background-clip": "node",
