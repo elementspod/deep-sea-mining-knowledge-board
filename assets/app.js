@@ -115,14 +115,6 @@ const EMPHASIS = {
   "Science network": {
     nodes: ["research-org", "project", "body", "company", "area"],
     edges: ["partner-in", "funds", "monitors", "studies"]
-  },
-  "Positions and contestation": {
-    nodes: ["state", "ngo", "body", "company", "regulator"],
-    edges: ["supports-moratorium", "opposes", "advocates-to", "mou-with"]
-  },
-  "Where the data comes from": {
-    nodes: ["source", "body", "regulator", "company", "area", "instrument", "ngo", "research-org", "project"],
-    edges: ["publishes", "documents", "derives-from", "withholds"]
   }
 };
 
@@ -868,7 +860,11 @@ document.getElementById("reset-all").addEventListener("click", function () {
 // First visit opens on one story (the three permitting tracks) rather than
 // everything at once. "Everything" is still in the Emphasis list.
 const DEFAULT_EMPHASIS = "Three permitting tracks";
-if (restoreSession()) { runLayout(); }
+if (restoreSession()) {
+  // A saved session can name a view that has since been removed from the list.
+  if (!EMPHASIS[emphasisSel.value]) { emphasisSel.value = DEFAULT_EMPHASIS; applyEmphasis(); }
+  runLayout();
+}
 else { if (EMPHASIS[DEFAULT_EMPHASIS]) emphasisSel.value = DEFAULT_EMPHASIS; applyEmphasis(); }
 
 ["emphasis", "layout", "roleorder", "sort", "confidence", "depth"].forEach(function (id) {
