@@ -29,7 +29,8 @@ const FAMILIES = [
   ]],
   ["legal", "Legal basis", [
     ["authorised-under", "Authorised under", "solid"],
-    ["enacted", "Enacted by", "dashed"]
+    ["enacted", "Enacted by", "dashed"],
+    ["notified-isa", "Reported its laws to the ISA (note verbale)", "dotted"]
   ]],
   ["ownership", "Ownership and capital", [
     ["subsidiary-of", "Subsidiary of", "solid"],
@@ -99,7 +100,7 @@ const EMPHASIS = {
   },
   "Legal architecture": {
     nodes: ["instrument", "body", "regulator", "state"],
-    edges: ["authorised-under", "enacted", "organ-of", "member-of"]
+    edges: ["authorised-under", "enacted", "notified-isa", "organ-of", "member-of"]
   },
   "Corporate structure": {
     nodes: ["company", "exchange", "state"],
