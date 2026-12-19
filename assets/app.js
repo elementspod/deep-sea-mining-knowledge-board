@@ -3,6 +3,8 @@
    Loaded by boot.js once the data is ready, so DSM_DATA already exists.
    ========================================================================== */
 const DATA = window.DSM_DATA;
+// Read before the first layout, which clears the address bar (see openFromHash).
+const START_HASH = location.hash;
 const DATA_META = window.DSM_META || { source: "repository", warnings: [] };
 
 const NODE_TYPES = [
@@ -697,6 +699,28 @@ const detail = document.getElementById("detail");
 function closeDetail() {
   detail.classList.remove("open");
   cy.elements().removeClass("dim sel lit");
+  if (location.hash.indexOf("#id=") === 0 && window.history && history.replaceState) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
+// Every entity has its own address (…/#id=tmc) so it can be linked to and
+// sent to people. The "Suggest a correction" link opens the suggestion form
+// with the entry already named. Settings for the form are in config.js.
+function suggestUrl(what) {
+  const f = (window.DSM_CONFIG && window.DSM_CONFIG.suggestForm) || null;
+  if (!f || !f.url) return "";
+  return f.url + "?usp=pp_url" +
+    "&" + f.choiceField + "=" + encodeURIComponent(f.choiceValue) +
+    "&" + f.whichField + "=" + encodeURIComponent(what);
+}
+function actionsHtml(linkId, what) {
+  const s = suggestUrl(what);
+  return '<p class="actions">' +
+    (linkId ? '<a href="#id=' + encodeURIComponent(linkId) + '">Link to this entry</a>' : '') +
+    (linkId && s ? ' &middot; ' : '') +
+    (s ? '<a href="' + esc(s) + '" target="_blank" rel="noopener">Suggest a correction</a>' : '') +
+    '</p>';
 }
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) {
@@ -740,8 +764,12 @@ cy.on("tap", "node", function (evt) {
     '<span class="flag">' + esc(e.confidence) + '</span>' +
     '<span class="flag">' + (e.last_verified ? "verified " + esc(e.last_verified) : "never verified") + '</span>' +
     (e.source_url ? '<span class="flag"><a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">source</a></span>' : '') +
+    actionsHtml(n.id(), e.label + " (id: " + n.id() + ")") +
     (rows ? '<h4>Connections in this view</h4><ul>' + rows + '</ul>' : '');
   detail.classList.add("open");
+  if (window.history && history.replaceState) {
+    history.replaceState(null, "", "#id=" + encodeURIComponent(n.id()));
+  }
   detail.querySelector(".close").addEventListener("click", closeDetail);
 });
 cy.on("tap", "edge", function (evt) {
@@ -764,7 +792,8 @@ cy.on("tap", "edge", function (evt) {
     (c.stake ? '<span class="flag">stake: ' + esc(c.stake) + '</span>' : '') +
     '<span class="flag">' + esc(c.confidence) + '</span>' +
     (c.last_verified ? '<span class="flag">verified ' + esc(c.last_verified) + '</span>' : '') +
-    (c.source_url ? '<span class="flag"><a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">source</a></span>' : '');
+    (c.source_url ? '<span class="flag"><a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">source</a></span>' : '') +
+    actionsHtml("", a.data("label") + " → " + b.data("label") + " (" + meta.name + "; " + a.id() + "|" + b.id() + "|" + c.type + ")");
   detail.classList.add("open");
   detail.querySelector(".close").addEventListener("click", closeDetail);
 });
@@ -1048,5 +1077,31 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
       if (url) n.data("image", url);
     });
   })();
+  // ---- Open the entity named in the address (…/#id=tmc) ----
+  function openFromHash(hash) {
+    const m = /^#id=(.+)$/.exec(typeof hash === "string" ? hash : location.hash);
+    if (!m) return;
+    var id;
+    try { id = decodeURIComponent(m[1]); } catch (err) { return; }
+    const n = cy.getElementById(id);
+    if (!n.length || n.data("header") || n.data("blob")) return;
+    var wait = 0;
+    if (!n.visible()) {
+      // A shared link should always work, whatever view the visitor had open.
+      emphasisSel.value = "Everything";
+      applyEmphasis();
+      writeStore();
+      wait = 520;
+    }
+    setTimeout(function () {
+      document.body.classList.remove("menu-open");
+      cy.animate({ center: { eles: n }, zoom: Math.max(cy.zoom(), 1) }, { duration: 400 });
+      n.emit("tap");
+    }, wait);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  // The first layout clears the address bar, so use the address as it was on arrival.
+  setTimeout(function () { openFromHash(START_HASH); }, 520);
+
   window.DSM_STARTED = true;
 })();

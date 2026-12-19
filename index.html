@@ -30,9 +30,22 @@
         Explore the relationships between companies, states,
         regulators, research organizations, and seabed areas.
       </p>
+      <p class="pagelinks"><a href="about.html">How this works</a> &middot; <a href="changes.html">Recent changes</a></p>
     </div>
 
   </div>
+
+  <details class="howto" id="howto" open>
+    <summary>How to read this map</summary>
+    <ol>
+      <li><strong>Pick a view.</strong> Each option under <em>Emphasis</em> tells one story: the three permitting tracks, national jurisdictions, legal architecture, corporate structure and more. Switch back and forth between them; <em>Everything</em> shows it all at once and is the hardest to read.</li>
+      <li><strong>Turn things off.</strong> Untick kinds of entities and relationships in the panel on the left until only what you need is showing. Fewer lines, clearer picture.</li>
+      <li><strong>Click a dot or a line</strong> to see what it is, when it applies and its source. Click empty space to clear.</li>
+      <li><strong>Move around.</strong> Scroll to zoom, drag to pan, and drag a dot to move it. <em>World map</em> shows the same entities by place.</li>
+      <li><strong>Read the lines.</strong> Colour is the kind of relationship (see <em>What the lines mean</em>); faint lines rest on weaker evidence.</li>
+    </ol>
+    <p class="howto-mobile">On a phone, open <em>Menu</em> for the views and filters.</p>
+  </details>
 
   <div class="readout">
 <b id="n-nodes">0</b> entities &nbsp;
@@ -144,6 +157,20 @@
   }
   open.addEventListener("click", function () { set(true); });
   close.addEventListener("click", function () { set(false); });
+})();
+</script>
+<script>
+// Open for a first visit; once closed it stays closed in this browser.
+(function () {
+  var d = document.getElementById("howto"), k = "dsm-howto-closed";
+  var saved = null;
+  try { saved = localStorage.getItem(k); } catch (e) {}
+  // Closed if the visitor closed it before, and by default on phones, where it
+  // would push the map off the screen.
+  if (saved === "1" || (saved === null && window.matchMedia("(max-width: 860px)").matches)) d.removeAttribute("open");
+  d.addEventListener("toggle", function () {
+    try { localStorage.setItem(k, d.open ? "0" : "1"); } catch (e) {}
+  });
 })();
 </script>
 <script src="assets/vendor/cytoscape.min.js"></script>
