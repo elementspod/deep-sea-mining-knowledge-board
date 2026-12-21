@@ -1,0 +1,33 @@
+/* The "Something look off?" popup (feedback.js) */
+.fb-dialog {
+  width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto;
+  padding: 18px 20px 16px; border: 1px solid var(--rule); border-top: 3px solid var(--focus);
+  border-radius: 3px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow);
+  font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14px;
+}
+.fb-dialog::backdrop { background: rgba(4, 20, 23, 0.55); }
+.fb-dialog h2 { font-family: Spectral, Georgia, serif; font-size: 20px; font-weight: 600; margin: 0 24px 6px 0; }
+.fb-dialog a { color: var(--focus); }
+.fb-lead, .fb-note { color: var(--ink-soft); font-size: 13px; margin: 0 0 12px; }
+.fb-note { font-size: 12px; margin: 10px 0 0; }
+.fb-x { float: right; border: 0; background: none; color: var(--ink-soft); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.fb-about { border: 0; margin: 0 0 10px; padding: 0; }
+.fb-about legend { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; padding: 0; }
+.fb-opt { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; margin: 0 0 4px; border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
+.fb-opt[hidden] { display: none; }
+.fb-opt input { margin-top: 3px; }
+.fb-field { display: block; margin: 10px 0 0; }
+.fb-field span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+.fb-field em { font-weight: 400; font-style: normal; }
+.fb-field textarea, .fb-field input {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 7px 9px;
+  border: 1px solid var(--rule); border-radius: 2px; background: transparent; color: var(--ink);
+}
+.fb-field textarea { resize: vertical; min-height: 96px; }
+.fb-field textarea:focus, .fb-field input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.fb-err { color: #E0806A; font-size: 13px; margin: 8px 0 0; }
+.fb-btns { display: flex; gap: 8px; margin-top: 14px; }
+.fb-btns button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 3px; cursor: pointer; border: 1px solid var(--focus); }
+.fb-send, .fb-close { background: var(--focus); color: #0A2A2E; }
+.fb-send:disabled { opacity: 0.6; cursor: wait; }
+.fb-cancel { background: transparent; color: var(--ink); border-color: var(--rule) !important; }
