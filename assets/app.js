@@ -698,6 +698,7 @@ document.getElementById("depth").addEventListener("change", function () {
 const detail = document.getElementById("detail");
 function closeDetail() {
   detail.classList.remove("open");
+  setFeedbackContext("");
   cy.elements().removeClass("dim sel lit");
   if (location.hash.indexOf("#id=") === 0 && window.history && history.replaceState) {
     history.replaceState(null, "", location.pathname + location.search);
@@ -713,6 +714,29 @@ function suggestUrl(what) {
   return f.url + "?usp=pp_url" +
     "&" + f.choiceField + "=" + encodeURIComponent(f.choiceValue) +
     "&" + f.whichField + "=" + encodeURIComponent(what);
+}
+// The "Something look off?" button on the stage always opens the same form,
+// already filled in with whatever is open in the side panel (or a general
+// comment when nothing is). Each panel calls setFeedbackContext when it opens.
+function setFeedbackContext(what) {
+  const b = document.getElementById("feedback");
+  if (!b) return;
+  const u = suggestUrl(what || "General comment (nothing selected)");
+  if (!u) { b.hidden = true; return; }
+  b.hidden = false;
+  b.href = u;
+  b.title = what ? "Tell us what looks wrong about: " + what : "Tell us what looks wrong on the board";
+}
+// How a relationship is named in the form, so a report can be matched to its
+// row: "Nauru → NORI (Sponsors; st-nauru|nori|sponsors)".
+function relWhat(c, fromLabel, toLabel) {
+  const meta = EDGE_META[c.type] || { name: c.type };
+  return fromLabel + " → " + toLabel + " (" + meta.name + "; " + c.from + "|" + c.to + "|" + c.type + ")";
+}
+// The small "report" link after each relationship in a list.
+function reportLink(what) {
+  const s = suggestUrl(what);
+  return s ? ' <a class="rel report" href="' + esc(s) + '" target="_blank" rel="noopener" title="Something wrong with this line? Tell us">report</a>' : '';
 }
 function actionsHtml(linkId, what) {
   const s = suggestUrl(what);
@@ -750,7 +774,8 @@ cy.on("tap", "node", function (evt) {
       esc(other.data("label")) +
       (when ? ' <span class="rel">' + esc(when) + '</span>' : '') +
       (c.status && c.status !== "active" ? ' <span class="rel">(' + esc(c.status) + ')</span>' : '') +
-             (c.source_url ? ' <a class="rel" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">source</a>' : '') +
+      (c.source_url ? ' <a class="rel" href="' + esc(c.source_url) + '" target="_blank" rel="noopener">source</a>' : '') +
+      reportLink(relWhat(c, (out ? n : other).data("label"), (out ? other : n).data("label"))) +
       '</li>';
   }).join("");
 
@@ -767,6 +792,7 @@ cy.on("tap", "node", function (evt) {
     actionsHtml(n.id(), e.label + " (id: " + n.id() + ")") +
     (rows ? '<h4>Connections in this view</h4><ul>' + rows + '</ul>' : '');
   detail.classList.add("open");
+  setFeedbackContext(e.label + " (id: " + n.id() + ")");
   if (window.history && history.replaceState) {
     history.replaceState(null, "", "#id=" + encodeURIComponent(n.id()));
   }
@@ -793,8 +819,9 @@ cy.on("tap", "edge", function (evt) {
     '<span class="flag">' + esc(c.confidence) + '</span>' +
     (c.last_verified ? '<span class="flag">verified ' + esc(c.last_verified) + '</span>' : '') +
     (c.source_url ? '<span class="flag"><a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">source</a></span>' : '') +
-    actionsHtml("", a.data("label") + " → " + b.data("label") + " (" + meta.name + "; " + a.id() + "|" + b.id() + "|" + c.type + ")");
+    actionsHtml("", relWhat(c, a.data("label"), b.data("label")));
   detail.classList.add("open");
+  setFeedbackContext(relWhat(c, a.data("label"), b.data("label")));
   detail.querySelector(".close").addEventListener("click", closeDetail);
 });
 cy.on("tap", function (evt) { if (evt.target === cy) closeDetail(); });
@@ -1103,5 +1130,6 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
   // The first layout clears the address bar, so use the address as it was on arrival.
   setTimeout(function () { openFromHash(START_HASH); }, 520);
 
+  setFeedbackContext("");
   window.DSM_STARTED = true;
 })();

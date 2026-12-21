@@ -389,9 +389,49 @@
     var M = S.model;
     return M.placeOf[c.from] === here ? M.byId[c.to] : M.byId[c.from];
   }
-  function relLine(c) {
+  function relLine(c, extra) {
     var M = S.model, a = M.byId[c.from], b = M.byId[c.to];
-    return h(a.label) + ' <span class="rel">' + h(relName(c.type)) + " \u2192</span> " + h(b.label);
+    return h(a.label) + ' <span class="rel">' + h(relName(c.type)) + " \u2192</span> " + h(b.label) + (extra || "") + evidence(c);
+  }
+
+  // where a row comes from: year, status, how sure we are, the source link and
+  // a link to report a problem with it (the same form as the network view)
+  function suggest(what) { return typeof suggestUrl === "function" ? suggestUrl(what) : ""; }
+  function feedbackFor(what) { if (typeof setFeedbackContext === "function") setFeedbackContext(what); }
+  function relWhatOf(c) {
+    var M = S.model;
+    return typeof relWhat === "function" ? relWhat(c, M.byId[c.from].label, M.byId[c.to].label) : relName(c.type);
+  }
+  function evidence(c) {
+    var bits = [];
+    if (c.start_date) bits.push(h(c.start_date.slice(0, 4)) + (c.end_date ? "\u2013" + h(c.end_date.slice(0, 4)) : ""));
+    if (c.status && c.status !== "active") bits.push(h(c.status));
+    if (c.confidence) bits.push(h(c.confidence));
+    bits.push(c.source_url
+      ? '<a href="' + h(c.source_url) + '" target="_blank" rel="noopener">source</a>'
+      : "no source yet");
+    var s = suggest(relWhatOf(c));
+    if (s) bits.push('<a class="report" href="' + h(s) + '" target="_blank" rel="noopener" title="Something wrong with this line? Tell us">report</a>');
+    return '<span class="ev">' + bits.join(" \u00B7 ") + "</span>";
+  }
+  // the facts about one entity: what it is, how sure we are, its source, and
+  // the same "Link to this entry" and "Suggest a correction" as the network
+  function entCard(e, withDesc) {
+    return (withDesc && e.description ? '<p class="blurb">' + h(e.description) + "</p>" : "") +
+      (e.confidence ? '<span class="flag">' + h(e.confidence) + "</span>" : "") +
+      '<span class="flag">' + (e.last_verified ? "verified " + h(e.last_verified) : "never verified") + "</span>" +
+      (e.source_url
+        ? '<span class="flag"><a href="' + h(e.source_url) + '" target="_blank" rel="noopener">source</a></span>'
+        : '<span class="flag">no source yet</span>') +
+      entActions(e);
+  }
+  // "Link to this entry" lives in the network view (it opens the entity there),
+  // so the map offers the correction form and a way across instead.
+  function entActions(e) {
+    var s = suggest(e.label + " (id: " + e.id + ")");
+    return '<p class="actions">' +
+      (s ? '<a href="' + h(s) + '" target="_blank" rel="noopener">Suggest a correction</a> \u00B7 ' : "") +
+      '<button type="button" class="linkish" data-network="' + h(e.id) + '">Open in the network</button></p>';
   }
 
   function openPanel(html) {
@@ -417,7 +457,7 @@
   function select(pid, keepEnt) {
     if (!keepEnt) S.ent = null;
     S.sel = pid;
-    if (!pid) { $("detail").classList.remove("open"); highlight(); return; }
+    if (!pid) { $("detail").classList.remove("open"); feedbackFor(""); highlight(); return; }
     var M = S.model, p = M.places[pid];
     if (!p) { S.sel = null; highlight(); return; }
     highlight();
@@ -432,9 +472,12 @@
 
     if (S.ent && M.byId[S.ent]) {
       var fe = M.byId[S.ent];
-      html += '<p class="blurb"><b>Showing only ' + h(fe.label) + "</b>. " +
-        '<a href="#" data-ent="' + h(fe.id) + '">Show everyone again</a> \u00B7 ' +
-        '<button type="button" class="linkish" data-network="' + h(fe.id) + '">Open in the network</button></p>';
+      html += '<div class="entcard"><h4 class="entname">' + h(fe.label) + '</h4>' +
+        '<p class="kind">' + h(fe.subtype || typeName(fe.type)) + "</p>" + entCard(fe, true) +
+        '<p class="small rel">Only its connections are shown below. ' +
+        '<a href="#" data-ent="' + h(fe.id) + '">Show everyone in ' + h(p.label) + " again</a></p></div>";
+    } else {
+      html += '<p class="small rel">Click a name for its description and source.</p>';
     }
 
     // actors here, grouped by kind
@@ -486,7 +529,11 @@
       html += "<details><summary>Within " + h(p.label) + " (" + inside.length + ")</summary><ul>" +
         inside.map(function (c) { return '<li class="small">' + relLine(c) + "</li>"; }).join("") + "</ul></details>";
     }
+    var s = suggest("Map view: " + p.label + (S.ent && M.byId[S.ent] ? ", " + M.byId[S.ent].label + " (id: " + S.ent + ")" : ""));
+    if (s) html += '<p class="actions">Something missing or wrong for ' + h(p.label) + '? <a href="' + h(s) +
+      '" target="_blank" rel="noopener">Tell us</a></p>';
     openPanel(html);
+    feedbackFor(S.ent && M.byId[S.ent] ? M.byId[S.ent].label + " (id: " + S.ent + ")" : "Map view: " + p.label);
   }
 
   function areaPanel(p) {
@@ -494,7 +541,7 @@
     var reg = (p.track || "").split("|").filter(Boolean).map(function (t) { return REGIME[t] || t; }).join(" and ");
     var html = "<h3>" + h(p.label) + "</h3>" +
       '<p class="kind">Seabed area' + (reg ? " \u00B7 " + h(reg) : "") + (e.country ? " \u00B7 " + h(e.country) : "") + "</p>" +
-      (e.description ? '<p class="blurb">' + h(e.description) + "</p>" : "");
+      entCard(e, true);
 
     var rows = M.edges.filter(function (c) { return c.from === e.id || c.to === e.id; });
     html += "<h4>Who is linked to it (" + rows.length + ")</h4>";
@@ -503,8 +550,8 @@
       html += "<ul>";
       rows.forEach(function (c) {
         var o = otherEnd(c, pid), opid = M.placeOf[o.id], op = opid && M.places[opid];
-        html += '<li style="--lk:' + famColour(relFam(c.type)) + '">' + relLine(c) +
-          (op && op.kind === "country" ? ' <span class="rel">\u00B7 ' + placeLink(opid) + "</span>" : "") + "</li>";
+        html += '<li style="--lk:' + famColour(relFam(c.type)) + '">' + relLine(c,
+          op && op.kind === "country" ? ' <span class="rel">\u00B7 ' + placeLink(opid) + "</span>" : "") + "</li>";
       });
       html += "</ul>";
     }
@@ -516,6 +563,7 @@
     var cl = Object.keys(countries);
     if (cl.length) html += "<h4>Countries involved</h4><p class=\"blurb\">" + cl.map(placeLink).join(", ") + "</p>";
     openPanel(html);
+    feedbackFor(e.label + " (id: " + e.id + ")");
   }
 
   function showEmpty(country) {
@@ -523,7 +571,10 @@
     var inData = DATA.elements.some(function (e) { return e.country === country; });
     openPanel("<h3>" + h(country) + "</h3>" + '<p class="blurb">' + (inData
       ? "There are actors recorded here, but none match the current Emphasis and filters."
-      : "Nothing is recorded for this country yet.") + "</p>");
+      : "Nothing is recorded for this country yet.") + "</p>" +
+      (suggest("Map view: " + country) ? '<p class="actions">Know of an actor here we should add? <a href="' +
+        h(suggest("Map view: " + country)) + '" target="_blank" rel="noopener">Tell us</a></p>' : ""));
+    feedbackFor("Map view: " + country);
   }
 
   // --------------------------------------------------------------------------
