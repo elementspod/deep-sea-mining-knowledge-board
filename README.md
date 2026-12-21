@@ -53,9 +53,10 @@ JavaScript, plus two CSV files.
 
 ## Publish it (about 15 minutes, no coding)
 
-You need a free GitHub account. GitHub Pages hosts the site at no cost, **but only
-from a public repository** on the free plan. The data is therefore public, which
-suits an open knowledge board.
+This repository is private and needs a paid GitHub Pro plan to publish the site
+(the free plan only publishes public repositories). The site itself stays public.
+It is published by `.github/workflows/pages.yml`, so in **Settings > Pages**, set
+**Source** to **GitHub Actions**. The steps below are the original setup notes.
 
 ### 1. Unzip the download
 
@@ -201,14 +202,18 @@ setting; ask.
 
 ## Licence
 
-- **Code** (`index.html` and the `assets` folder): MIT. See [`LICENSE`](LICENSE).
-- **Data and documentation** (the `data` and `docs` folders): CC BY 4.0. See
-  [`LICENSE-DATA.md`](LICENSE-DATA.md).
+- **Code** (the `.html` files and the `assets` folder): all rights reserved. See [`LICENSE`](LICENSE).
+- **Data** (the `data` folder): CC BY-NC 4.0. See [`LICENSE-DATA.md`](LICENSE-DATA.md).
+- **Documentation** (the `docs` folder): all rights reserved; not published on the site.
+- Versions published up to 21 December 2026 were MIT (code) and CC BY 4.0 (data and docs).
+
+Only the `.html` files, `assets/` and `data/` are published to the site, by
+`.github/workflows/pages.yml`.
 
 Please credit the project as:
 
 > Deep-Sea Mining Knowledge Board, Elements of Deep Sea Mining Podcast
-> ([www.elementspod.com](https://www.elementspod.com)), https://elementspod.github.io/deep-sea-mining-knowledge-board/ (CC BY 4.0)
+> ([www.elementspod.com](https://www.elementspod.com)), https://elementspod.github.io/deep-sea-mining-knowledge-board/ (CC BY-NC 4.0)
 
 ---
 
