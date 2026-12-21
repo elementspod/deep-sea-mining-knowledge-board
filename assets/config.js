@@ -39,7 +39,21 @@ window.DSM_CONFIG = {
     url:         "https://docs.google.com/forms/d/e/1FAIpQLScTSlJYBKpA5re8ZnucSmJ4zM-qgsp_Uy0GoWWuypENRHQVTQ/viewform",
     choiceField: "entry.1404556783",
     choiceValue: "Correct something on the map",
-    whichField:  "entry.423135024"
+    whichField:  "entry.423135024",
+
+    /* The popup ("Something look off?") sends answers straight into the form.
+       It needs the field numbers of these boxes in the form's "Correct
+       something on the map" section. To find them: form editor, the three-dot
+       menu, "Get pre-filled link", type x in each box, "Get link"; the link
+       shows entry.NNN=x for each. pageHistory lists the form's sections the
+       answer passes through (0 is the first). Leave whatsWrong blank and the
+       links open the form in a new tab instead, with no popup. */
+    fields: {
+      whatsWrong:  "",   /* "What is wrong, and what should it say?" */
+      sourceLink:  "",   /* "Source link" */
+      name:        "",   /* "Your name or handle (optional)" */
+      pageHistory: ""
+    }
   },
 
   /* THE PUBLIC LIST OF CHANGES (changes.html)
