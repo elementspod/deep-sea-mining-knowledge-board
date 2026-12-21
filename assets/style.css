@@ -644,22 +644,6 @@ select {
 .feedback[hidden] { display: none; }
 .detail { max-height: calc(100% - 70px); }
 
-/* --- disclaimer line under the map, and the read-only data page --- */
+/* --- disclaimer line under the map --- */
 .footnote .disclaimer { margin: 6px 0 0; font-size: 11.5px; }
 .footnote .disclaimer a { color: inherit; text-decoration: underline; }
-.page.wide { max-width: none; }
-.page.wide > p, .page.wide > h1, .page.wide > h2 { max-width: 760px; }
-.datatabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 8px; }
-.datatabs button, .datatabs input {
-  font: inherit; font-size: 13.5px; padding: 5px 10px; border: 1px solid var(--rule);
-  border-radius: 2px; background: transparent; color: var(--ink);
-}
-.datatabs button { cursor: pointer; color: var(--ink-soft); }
-.datatabs button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-soft); font-weight: 600; }
-.datatabs input { min-width: 220px; flex: 1 1 220px; max-width: 360px; }
-.tablewrap { overflow-x: auto; border: 1px solid var(--rule); max-height: 75vh; }
-.page .tablewrap table { margin: 0; font-size: 12.5px; }
-.page .tablewrap th { position: sticky; top: 0; background: var(--field, #111); cursor: pointer; white-space: nowrap; }
-.page .tablewrap td { min-width: 80px; }
-.page .tablewrap td.long { min-width: 320px; }
-.page .tablewrap td.nowrap { white-space: nowrap; }
