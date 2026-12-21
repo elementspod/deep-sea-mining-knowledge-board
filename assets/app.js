@@ -998,7 +998,7 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
     const cutoff = new Date();
     cutoff.setMonth(cutoff.getMonth() - 6);
     const cut = cutoff.toISOString().slice(0, 10);
-    let oldest = "", stale = 0;
+    let oldest = "", newest = "", stale = 0;
     function count(rows) {
       let n = 0;
       rows.forEach(function (r) {
@@ -1006,6 +1006,7 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
         if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
         n++;
         if (!oldest || d < oldest) oldest = d;
+        if (d > newest) newest = d;
         if (d < cut) stale++;
       });
       return n;
@@ -1020,6 +1021,9 @@ document.querySelectorAll('input[type="checkbox"][data-kind]').forEach(function 
       (oldest ? " \u00b7 oldest check " + fmt(oldest) : "") +
       (stale ? " \u00b7 " + stale + " older than six months" : "") +
       ". Working draft: open the source link before citing a row.";
+    // The disclaimer's "current to" date: the most recent check in the data.
+    const cur = document.getElementById("current-to");
+    if (cur && newest) cur.textContent = fmt(newest);
   })();
 
   const box = document.getElementById("data-warnings");
